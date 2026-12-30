@@ -23,7 +23,7 @@ lifelog-visual[data-type=collection] { container: archive / inline-size; min-hei
 .arc-list { justify-content: start; }
 .arc-list > :last-child { margin-left: auto; white-space: nowrap; }
 .arc-strip { display: flex; width: 41%; height: 7.2rem; flex: none; }
-.arc-strip > * { width: min(30%,5.8rem); object-fit: cover; border-radius: var(--border-radius); box-shadow: 0 0 0 1px var(--color-background); }
+.arc-strip > * { width: min(19%,5.8rem); object-fit: cover; border-radius: var(--border-radius); box-shadow: 0 0 0 1px var(--color-background); }
 .arc-strip > * + * { margin-left: min(.4rem, 1%); }
 .arc-bar { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr 2em; }
 .arc-meter,.arc-fill { display: block; height: .6rem; border-radius: var(--border-radius); background: var(--lifelog-empty); }
@@ -68,6 +68,8 @@ html:has(.arc-dialog[open]) { overflow:hidden; }
 .arc-feature .arc-project { padding:1rem; }
 .arc-feature .arc-project .arc-mark { width:45%; align-self:center; }
 .arc-feature .arc-project .arc-code { display:none; }
+.arc-dialog .lifelog-tip { position:fixed; }
+.arc-caption .color-subdue { white-space:nowrap; }
 .arc-feature h2 { font-size:var(--font-size-h1); margin-block:.8rem; }
 .arc-feature p,.arc-note p { line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; }
 .arc-external { display:inline-block; margin-top:1.2rem; }

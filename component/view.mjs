@@ -41,7 +41,7 @@ const compact=(...parts)=>parts.filter(Boolean).join(' · ');
 const stars=n=>n?el('span','arc-stars size-h6','★ '+n):null;
 function image(path){
   if(!/^\/assets\/covers\/[a-z]+\/\d+\.(jpg|png)$/.test(path))return el('span','arc-empty','—');
-  const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=path;
+  const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.onload=()=>img.classList.add('loaded');img.src=path;
   img.onerror=()=>img.replaceWith(el('span','arc-empty','—'));return img;
 }
 function graphic(r,style){
@@ -67,7 +67,8 @@ function tile(r,style,s){
   const a=link({...s,item:r.id},'arc-tile',graphic(r,style));
   const badge=s.list?rank(r,s):null;
   const caption=el('div','arc-caption',el('span','color-highlight arc-text',badge?'#'+badge+' '+r.title:r.title),stars(r.score));
-  const meta=style==='poster'?compact(r.visit?'第 '+r.visit+' 次':'',r.day||'仅收藏'):compact(r.day,r.meta);
+  const meta=style==='poster'?compact(r.visit?'第 '+r.visit+' 次':'',r.day||'仅收藏'):style==='track'?r.meta:compact(r.day,r.meta);
+  if(style==='track')caption.append(muted(r.day));
   a.append(caption,muted(meta));a.title=compact(r.title,meta,r.blurb);return a;
 }
 function wall(items,style,s){
@@ -138,6 +139,7 @@ export function mount(root,[[domain],[spec]],{signal}) {
   const style=root.dataset.layout;
   if(!/^[a-z]+$/.test(domain)||!['poster','track','project'].includes(style))throw Error('layout');
   const main=el('div','arc-main'), popup=el('dialog','arc-dialog');
+  popup.dataset.layout=style;
   popup.setAttribute('aria-label','条目详情');
   root.append(main,popup);
   const prev=history.scrollRestoration; history.scrollRestoration='manual';
@@ -163,7 +165,8 @@ export function mount(root,[[domain],[spec]],{signal}) {
     if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
     e.preventDefault();const next=readRoute(a.search);
     if(next.item&&!popup.open)returnTo=a;
-    go(next,popup.open&&!!next.item);
+    const samePreview=!next.item&&!popup.open&&!next.library&&!state().library;
+    go(next,samePreview||(popup.open&&!!next.item));
   },{signal});
   window.addEventListener('popstate',()=>draw(history.state?.scroll??0),{signal});
   signal.addEventListener('abort',()=>{popup.close();history.scrollRestoration=prev;},{once:true});
