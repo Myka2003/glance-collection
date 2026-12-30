@@ -1,0 +1,8 @@
+- type: custom-api
+  url: ${LIFELOG_QUERY_URL}/archive/v1/media/preview
+  hide-header: true
+  frameless: true
+  options:
+    layout: poster
+  template: |
+    $include: ../components/public/collection.txt
