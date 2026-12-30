@@ -1,6 +1,29 @@
 /* No surface around a collection: rhythm, headings and alignment carry hierarchy. */
 lifelog-visual[data-type=collection] { container: archive / inline-size; min-height: 10rem; }
 .arc-main { padding-block: 1.6rem 4.8rem; }
+.arc-heading h2,.arc-group-card h3 { min-width:0; overflow-wrap:anywhere; }
+.arc-subnav { display:flex; flex-wrap:wrap; gap:.4rem 2.4rem; margin-bottom:2.4rem; border-bottom:1px solid var(--color-separator); }
+.arc-subnav a { padding-block:1.2rem; border-bottom:2px solid transparent; }
+.arc-subnav a:is(:hover,[aria-current]) { color:var(--color-text-highlight); border-color:var(--color-primary); }
+.arc-tools select { max-width:100%; }
+.arc-groups,.arc-analysis,.arc-month-layout { display:grid; gap:2.4rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.arc-groups { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:3.2rem; }
+.arc-group-card { display:grid; gap:.8rem; min-width:0; align-content:start; }
+.arc-stack { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.4rem; margin-bottom:.8rem; }
+.arc-stack > * { width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; border-radius:var(--border-radius); }
+.arc-group-card h3 { font-weight:500; }
+.arc-group-card:is(:hover,:focus-visible) h3 { color:var(--color-primary); }
+.arc-directory,.arc-stream,.arc-analysis,.arc-month-layout { padding-block:1.6rem; }
+.arc-stream { max-width:var(--archive-reading,76rem); margin-inline:auto; }
+.arc-analysis-panel { min-width:0; border-block-start:1px solid var(--color-separator); padding-block:1.6rem; }
+.arc-scope { padding-block:.8rem; }
+.arc-month-layout .arc-tools { margin-bottom:1.6rem; }
+@container archive (max-width:1000px) { .arc-groups { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@container archive (max-width:740px) {
+  .arc-groups,.arc-analysis,.arc-month-layout { grid-template-columns:1fr; }
+  .arc-subnav { column-gap:1.6rem; margin-bottom:1.6rem; }
+}
+@container archive (max-width:360px) { .arc-subnav { column-gap:1rem; } }
 .arc-main, .arc-block, .arc-copy, .arc-tile { min-width: 0; }
 .arc-highlights { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 2.4rem; margin-bottom: 4.8rem; }
 .arc-highlights > :first-child { grid-column: span 5; }

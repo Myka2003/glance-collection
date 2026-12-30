@@ -1,3 +1,5 @@
 # Glance Collection
 
 One publication scope per host page. A summary, searchable library, and navigable entry dialog. Works with a same-origin read-only archive. No credentials, SQL, HTML from records or framework dependency. Input: cols = [[domain],[{title,total,tabs,groups,highlights}]]. The lowercase domain selects a fixed endpoint /archive/v1/{domain}/index (items, groups) or /archive/v1/{domain}/{uuid} (one record). Group IDs and item IDs are opaque. Tile layouts: poster, track, project. Detail series reuse the detail visual. Categories switch in place; query string state restores deep links. Poster columns 8/6/4/2 and event columns 6/4/3/2; 24 items per library page. See example.yml, contract.sql, node --test.
+
+Poster collections expose a searchable list directory (?library=1&view=lists) and stable single lists (?library=1&list=<uuid>). The directory uses the complete index, not the preview slice. List order is independent of ratings. Set explore: enabled only when the seven public visuals sparkline, comparison, progress, histogram, treemap, timeline and calendar are installed. These views reuse the existing archive index; no extra data endpoint.
